@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OmniLens — Smart Glasses for the Future</title>
+  <meta name="description" content="OmniLens smart glasses — elegant design, AR features, long battery life, and secure connectivity." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Root + Reset ---------- */
+    :root{
+      --bg:#0f1724;           /* deep navy */
+      --card:#0b1220;         /* card background */
+      --glass: rgba(255,255,255,0.06);
+      --accent-1: #7c3aed;    /* violet */
+      --accent-2: #06b6d4;    /* teal */
+      --muted: #9aa4b2;
+      --glass-border: rgba(255,255,255,0.08);
+      --radius: 16px;
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.07), transparent),
+                  linear-gradient(180deg, rgba(3,7,18,1) 0%, var(--bg) 40%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:48px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    .container{width:100%;max-width:var(--maxw);}
+
+    /* ---------- Nav ---------- */
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    }
+    .brand{
+      display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit
+    }
+    .logo{
+      width:46px;height:46px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      box-shadow:0 6px 20px rgba(6,182,212,0.08), inset 0 -6px 20px rgba(124,58,237,0.06);
+      font-weight:800;font-size:16px;color:white;
+    }
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-size:15px}
+    nav a.primary{
+      background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      padding:10px 14px;border-radius:12px;color:white;font-weight:600;font-size:14px;text-decoration:none;
+      box-shadow:0 6px 18px rgba(12,18,28,0.6);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-left{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:28px;border-radius:var(--radius);backdrop-filter: blur(6px);
+      border:1px solid var(--glass-border);
+    }
+    h1{margin:0 0 8px 0;font-size:34px;line-height:1.03}
+    h1 .accent{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{margin:0 0 18px 0;color:var(--muted);font-size:16px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{padding:12px 18px;border-radius:10px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:10px 12px;border-radius:12px;border:1px solid var(--glass-border);}
+    .stat b{display:block;font-size:18px}
+    .stat span{font-size:12px;color:var(--muted)}
+
+    /* ---------- Right mockup ---------- */
+    .mockup{
+      width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    }
+    .device{
+      width:360px;height:260px;border-radius:22px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.06);padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(2,6,23,0.6);
+    }
+    .device-screen{flex:1;border-radius:12px;background:linear-gradient(180deg, rgba(2,6,23,0.8), rgba(3,7,18,0.95));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .hud{position:absolute;left:14px;top:14px;background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.08));padding:8px 10px;border-radius:999px;font-weight:600;font-size:13px}
+    .glasses-illustration{width:220px;opacity:0.95}
+
+    /* ---------- Features ---------- */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .feature{background:var(--card);padding:12px;border-radius:12px;border:1px solid var(--glass-border)}
+    .feature h4{margin:6px 0 0 0}
+    .feature p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+    /* ---------- Showcase / Grid ---------- */
+    .showcase{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:14px;border:1px solid var(--glass-border);
+    }
+    .specs-list{display:flex;flex-direction:column;gap:10px}
+    .spec{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}
+
+    /* ---------- Footer ---------- */
+    footer{margin-top:28px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .device{width:100%;height:220px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      header{flex-direction:column;align-items:flex-start;gap:14px}
+    }
+    @media (max-width:560px){
+      body{padding:20px}
+      .features{grid-template-columns:1fr}
+      h1{font-size:26px}
+      .mockup{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">OL</div>
+        <div>
+          <div style="font-weight:700">OmniLens</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Intelligent eyewear • AR • Secure by design</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#product">Product</a>
+        <a href="#contact">Contact</a>
+        <a class="primary" href="#buy">Pre-order</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="hero-left">
+        <h1>OmniLens — <span class="accent">Smart glasses</span> reimagined for everyday life</h1>
+        <p class="lead">Sleek, lightweight AR eyewear that keeps you connected, informed, and present. Enjoy heads-up notifications, contextual navigation, and crystal-clear voice control — all while staying stylish.</p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary">Pre-order now</button>
+          <button class="btn btn-ghost">See specs</button>
+        </div>
+
+        <div class="stats" aria-hidden>
+          <div class="stat"><b>10 hr</b><span>Active use</span></div>
+          <div class="stat"><b>8 MP</b><span>Spatial camera</span></div>
+          <div class="stat"><b>Wi‑Fi 6E</b><span>Low latency</span></div>
+        </div>
+
+        <div id="features" class="features">
+          <div class="feature">
+            <strong>Seamless AR</strong>
+            <p>Contextual overlays that enhance—not distract—from the world.</p>
+          </div>
+          <div class="feature">
+            <strong>Privacy-first</strong>
+            <p>On-device processing keeps your data local and secure.</p>
+          </div>
+          <div class="feature">
+            <strong>All-day comfort</strong>
+            <p>Ultra-light frame and balanced weight for hours of wear.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="mockup" aria-hidden>
+        <div class="device">
+          <div class="device-screen">
+            <div class="hud">LIVE • 09:42</div>
+            <!-- Simple SVG illustration of glasses -->
+            <svg class="glasses-illustration" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="stylized glasses illustration">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#7c3aed" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#06b6d4" stop-opacity="0.95"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M40 150c30-50 110-50 140 0" />
+                <path d="M560 150c-30-50-110-50-140 0" />
+                <path d="M180 150h240" stroke-opacity="0.9"/>
+                <path d="M160 150c-14 18-32 24-62 24" stroke-opacity="0.25"/>
+                <path d="M440 150c14 18 32 24 62 24" stroke-opacity="0.25"/>
+              </g>
+            </svg>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+            <div style="font-size:13px">
+              <div style="font-weight:700">OmniLens One</div>
+              <div style="color:var(--muted);font-size:12px">Light AR • Spatial audio</div>
+            </div>
+            <div style="font-weight:700;color:var(--muted)">US $499</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="showcase" id="product">
+      <div class="card">
+        <h3 style="margin-top:0">Technical highlights</h3>
+        <div class="specs-list">
+          <div class="spec"><span>Display</span><span>Micro‑LED waveguide</span></div>
+          <div class="spec"><span>Battery</span><span>10 hours typical</span></div>
+          <div class="spec"><span>Connectivity</span><span>Wi‑Fi 6E • Bluetooth 5.4 • 5G (optional)</span></div>
+          <div class="spec"><span>Onboard CPU</span><span>Edge AI co‑processor</span></div>
+          <div class="spec"><span>Security</span><span>Hardware TPM + biometric unlock</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Why businesses choose OmniLens</h3>
+        <ul style="color:var(--muted);margin:8px 0 0 18px">
+          <li>Hands‑free workflows for field engineers and surgeons</li>
+          <li>Enterprise fleet management & over‑the‑air updates</li>
+          <li>Privacy controls and regional data hosting</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div id="contact">
+        <strong>Get in touch</strong>
+        <div style="color:var(--muted)">sales@omnilens.example • +1 (555) 012‑3456</div>
+      </div>
+
+      <div style="text-align:right;color:var(--muted)">© <span id="year"></span> OmniLens Inc.</div>
+    </footer>
+  </div>
+
+  <script>
+    // small script to update year and add subtle animations
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tiny entrance animation
+    document.querySelectorAll('.card, .feature, .stat, .device').forEach((el,i)=>{
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(12px)';
+      setTimeout(()=>{
+        el.style.transition = 'opacity 560ms cubic-bezier(.2,.9,.2,1), transform 560ms cubic-bezier(.2,.9,.2,1)';
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+      }, 120 + i*90)
+    })
+  </script>
+</body>
+</html>
